@@ -120,6 +120,10 @@ export const api = {
     request<VideoItem>(`/videos/${videoId}/generate-seo`, { method: 'POST' }),
   renderVideo: (videoId: number) =>
     request<{ video: VideoItem; specs: Record<string, unknown> }>(`/videos/${videoId}/render`, { method: 'POST' }),
+  getVideoQc: (videoId: number) =>
+    request<{ passed: boolean; errors: string[]; warnings: string[]; specs: Record<string, unknown> }>(
+      `/videos/${videoId}/qc`
+    ),
   decideApproval: (videoId: number, decision: 'approved' | 'rejected' | 'changes_requested', note = '') =>
     request<VideoItem>(`/videos/${videoId}/approval`, {
       method: 'POST',

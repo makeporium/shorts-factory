@@ -24,6 +24,7 @@ from app.services.voice.tts import generate_voiceover, normalize_audio_to_wav, p
 from app.services.captions.engine import build_phrase_cues, save_captions_bundle
 from app.services.rendering.ffmpeg_renderer import render_short_video
 from app.services.seo.generator import generate_seo_metadata
+from app.services.quality.checker import run_quality_checks
 
 router = APIRouter(prefix="/api/videos", tags=["videos"])
 
@@ -348,6 +349,14 @@ def render_video(video_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.get("/{video_id}/qc")
+def get_video_qc(video_id: int, db: Session = Depends(get_db)):
+    v = db.query(Video).filter(Video.id == video_id).first()
+    if not v:
+        raise HTTPException(status_code=404, detail="Video not found")
+    return run_quality_checks(v)
+
+
 @router.post("/{video_id}/approval")
 def decide_approval(video_id: int, payload: ApprovalRequest, db: Session = Depends(get_db)):
     v = db.query(Video).filter(Video.id == video_id).first()
@@ -356,7 +365,22 @@ def decide_approval(video_id: int, payload: ApprovalRequest, db: Session = Depen
     if payload.decision not in ("approved", "rejected", "changes_requested"):
         raise HTTPException(status_code=400, detail="Invalid decision")
 
-    db.add(Approval(video_id=v.id, decision=payload.decision, reviewer_note=payload.note))
+    qc = run_quality_checks(v)
+    if payload.decision == "approved" and not qc["passed"]:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Cannot approve video with blocking QC errors: {'; '.join(qc['errors'])}",
+        )
+
+    db.add(
+        Approval(
+            video_id=v.id,
+            decision=payload.decision,
+            reviewer_note=payload.note,
+            quality_errors=qc["errors"],
+            quality_warnings=qc["warnings"],
+        )
+    )
     v.status = "approved" if payload.decision == "approved" else ("rejected" if payload.decision == "rejected" else "draft")
     db.commit()
     db.refresh(v)
