@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0c0d10;
+    color: #f4f4f5;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0c0d10;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #252934;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #353b4a;
+  }
+}
+
+.studio-card {
+  background-color: #12141a;
+  border: 1px solid #252934;
+  border-radius: 0.75rem;
+}
+
+.studio-input {
+  background-color: #0c0d10;
+  border: 1px solid #252934;
+  border-radius: 0.5rem;
+  color: #f4f4f5;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.studio-input:focus {
+  border-color: #f59e0b;
+}
+
+.studio-btn-primary {
+  background-color: #f59e0b;
+  color: #0c0d10;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.studio-btn-primary:hover {
+  background-color: #fbbf24;
+}
+
+.studio-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.studio-btn-secondary {
+  background-color: #181b22;
+  color: #e4e4e7;
+  border: 1px solid #252934;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.studio-btn-secondary:hover {
+  background-color: #20242e;
+  border-color: #353b4a;
+}
