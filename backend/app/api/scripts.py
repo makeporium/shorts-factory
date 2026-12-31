@@ -6,6 +6,7 @@ from app.database.session import get_db
 from app.models.entities import Script, Scene, Topic, StockAsset
 from app.services.scripting.planner import (
     assemble_full_text,
+    build_video_prompt,
     estimate_words_and_duration,
     plan_scenes_from_script,
     parse_pasted_script,
@@ -63,6 +64,7 @@ def _serialize_scene(sc: Scene) -> Dict[str, Any]:
         "estimated_duration_sec": sc.estimated_duration_sec,
         "transition_type": sc.transition_type,
         "caption_text": sc.caption_text,
+        "video_prompt": build_video_prompt(sc.narration_text, sc.visual_description, sc.footage_category),
         "graphics_instructions": sc.graphics_instructions or {},
         "selected_asset_id": sc.selected_asset_id,
         "selected_asset": {

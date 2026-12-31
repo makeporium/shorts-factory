@@ -99,7 +99,7 @@ export function AssetsPage() {
       <div>
         <h1 className="text-xl font-semibold tracking-tight text-zinc-100">Asset Library</h1>
         <p className="text-sm text-zinc-400 mt-0.5">
-          Search Pexels, Pixabay, and Wikimedia Commons, or upload licensed media manually.
+          Search NASA Videos (no key needed), Wikimedia Commons, Pexels, and Pixabay, or upload clips manually.
         </p>
       </div>
 

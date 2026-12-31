@@ -130,8 +130,61 @@ def search_pixabay(query: str, limit: int = 8) -> List[Dict[str, Any]]:
     return results
 
 
+def search_nasa_videos(query: str, limit: int = 8) -> List[Dict[str, Any]]:
+    """Search NASA Image & Video Library API (100% free, public domain, no API key required)."""
+    q = urllib.parse.quote(query.strip())
+    url = f"https://images-api.nasa.gov/search?q={q}&media_type=video&page_size={limit}"
+    data = _http_get_json(url)
+    items = ((data.get("collection") or {}).get("items")) or []
+    results: List[Dict[str, Any]] = []
+    for item in items[:limit]:
+        meta_list = item.get("data") or []
+        if not meta_list:
+            continue
+        meta = meta_list[0]
+        nasa_id = meta.get("nasa_id", "")
+        if not nasa_id:
+            continue
+        thumb = ""
+        for link in item.get("links") or []:
+            if link.get("render") == "image" and link.get("href"):
+                thumb = link["href"]
+                break
+        # Fetch manifest JSON to get a direct MP4 link
+        dl_url = ""
+        href = item.get("href")
+        if href:
+            try:
+                manifest = _http_get_json(href, timeout=8)
+                if isinstance(manifest, list):
+                    mp4s = [u for u in manifest if str(u).lower().endswith(".mp4")]
+                    dl_url = next((u for u in mp4s if "~medium" in u or "~orig" in u), mp4s[0] if mp4s else "")
+            except Exception:
+                continue
+        if not dl_url:
+            continue
+        results.append({
+            "external_id": f"nasa_{nasa_id}",
+            "title": str(meta.get("title") or nasa_id)[:180],
+            "media_type": "video",
+            "source_platform": "nasa",
+            "source_url": f"https://images.nasa.gov/details/{nasa_id}",
+            "download_url": dl_url,
+            "preview_url": thumb,
+            "creator": str(meta.get("center") or "NASA"),
+            "license_name": "Public Domain (NASA Media)",
+            "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+            "attribution_required": False,
+            "width": 1280,
+            "height": 720,
+            "duration_sec": None,
+            "orientation": "landscape",
+        })
+    return results
+
+
 def search_all_sources(query: str, sources: Optional[List[str]] = None, limit: int = 8) -> Dict[str, Any]:
-    enabled = sources or ["pexels", "pixabay", "wikimedia"]
+    enabled = sources or ["pexels", "pixabay", "nasa", "wikimedia"]
     items: List[Dict[str, Any]] = []
     notes: List[str] = []
     secrets = load_secrets()
@@ -143,7 +196,7 @@ def search_all_sources(query: str, sources: Optional[List[str]] = None, limit: i
             except Exception as e:
                 notes.append(f"Pexels search failed: {e}")
         else:
-            notes.append("Pexels skipped (no API key configured in Settings).")
+            notes.append("Pexels skipped (API key issuance currently paused).")
 
     if "pixabay" in enabled:
         if secrets.get("pixabay_api_key"):
@@ -152,7 +205,13 @@ def search_all_sources(query: str, sources: Optional[List[str]] = None, limit: i
             except Exception as e:
                 notes.append(f"Pixabay search failed: {e}")
         else:
-            notes.append("Pixabay skipped (no API key configured in Settings).")
+            notes.append("Pixabay skipped (no API key configured).")
+
+    if "nasa" in enabled:
+        try:
+            items.extend(search_nasa_videos(query, limit=min(limit, 5)))
+        except Exception as e:
+            notes.append(f"NASA Video API failed: {e}")
 
     if "wikimedia" in enabled:
         try:

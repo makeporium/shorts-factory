@@ -121,6 +121,20 @@
       "position": "lower_third",
       "animation": "fade_in",
       "safe_margin_bottom": 230
+    },
+    {
+      "id": "single_word_impact",
+      "name": "Single Word Impact",
+      "font_family": "Space Grotesk",
+      "font_size": 84,
+      "primary_color": "#FFFFFF",
+      "highlight_color": "#FFFFFF",
+      "outline_color": "#000000",
+      "outline_width": 8,
+      "background_box": false,
+      "position": "lower_third",
+      "animation": "pop",
+      "safe_margin_bottom": 420
     }
   ]
 }

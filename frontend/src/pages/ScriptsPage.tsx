@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
-import { FileText, Sparkles, CheckCircle2, Film, Plus, Wand2, ArrowRight } from 'lucide-react'
+import { FileText, Sparkles, CheckCircle2, Film, Plus, Wand2, ArrowRight, Copy } from 'lucide-react'
 import { api } from '../services/api'
 
 export function ScriptsPage() {
@@ -325,6 +325,18 @@ export function ScriptsPage() {
                         <Wand2 className="w-3.5 h-3.5 text-amber-400" />
                         Generate Editorial Card
                       </button>
+                      {sc.video_prompt && (
+                        <button
+                          onClick={() => {
+                            navigator.clipboard?.writeText(sc.video_prompt || '')
+                            setFeedback({ type: 'ok', text: `Copied Scene ${sc.scene_number} prompt for Google Flow / Kling.` })
+                          }}
+                          className="studio-btn-secondary w-full text-xs flex items-center justify-center gap-1.5"
+                        >
+                          <Copy className="w-3.5 h-3.5 text-sky-400" />
+                          Copy Prompt (Flow / Kling)
+                        </button>
+                      )}
                       {sc.selected_asset && (
                         <div className="text-[10px] font-mono text-emerald-400 flex items-center gap-1 truncate">
                           <Film className="w-3 h-3 shrink-0" />

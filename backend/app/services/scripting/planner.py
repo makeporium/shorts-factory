@@ -54,6 +54,18 @@ def assemble_full_text(
     return "\n\n".join(parts)
 
 
+def build_video_prompt(narration_text: str, visual_description: str = "", category: str = "documentary") -> str:
+    """Build a crisp 9:16 video generation prompt ready to paste into Google Flow / Veo / Kling."""
+    focus = (visual_description or narration_text or "").strip()
+    if ":" in focus and len(focus.split(":")[0]) < 24:
+        focus = focus.split(":", 1)[1].strip()
+    return (
+        f"Vertical 9:16 cinematic 3D {category} explainer shot, photorealistic PBR materials, "
+        f"clean natural daylight reflections, subtle smooth camera push-in, sharp focus, no text overlays, "
+        f"no watermark: {focus}"
+    )
+
+
 def estimate_words_and_duration(text: str) -> Dict[str, Any]:
     words = re.findall(r"[A-Za-z0-9'\-]+", text or "")
     count = len(words)

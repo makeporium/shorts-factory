@@ -18,6 +18,7 @@ const CAPTION_STYLES = [
   'minimal_subtitles',
   'highlighted_keywords',
   'cinematic_subtitles',
+  'single_word_impact',
 ]
 
 export function ChannelsPage() {

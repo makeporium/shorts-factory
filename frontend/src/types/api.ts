@@ -29,6 +29,7 @@ export interface SceneItem {
   estimated_duration_sec: number
   transition_type: string
   caption_text: string
+  video_prompt?: string
   graphics_instructions: Record<string, string | null>
   selected_asset_id?: number | null
   selected_asset?: {
