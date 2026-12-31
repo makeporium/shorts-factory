@@ -1,0 +1,132 @@
+{
+  "channels": [
+    {
+      "slug": "business-money-stories",
+      "name": "Business & Money Stories",
+      "category": "Business & Economics",
+      "description": "Company success stories, business failures, brand histories, entrepreneurship, strategies, billionaire stories, and economic phenomena.",
+      "accent_color": "#F59E0B",
+      "primary_font": "Inter",
+      "caption_style": "clean_documentary",
+      "editing_style": "cinematic_documentary",
+      "transition_style": "cross_dissolve",
+      "pacing": "measured",
+      "music_preference": "subtle_corporate_documentary",
+      "script_style": "Documentary storytelling with a compelling hook, chronological tension, key business metrics (verified only), and a sharp takeaway.",
+      "seo_preferences": {
+        "category": "Education",
+        "default_hashtags": ["#BusinessStories", "#Entrepreneurship", "#CaseStudy", "#Shorts"],
+        "tone": "Authoritative, curious, fact-driven"
+      },
+      "weekly_target": 3,
+      "example_topics": [
+        "How Amul Became India's Dairy Giant",
+        "Why Nokia Lost the Smartphone Market",
+        "How McDonald's Became a Global Empire",
+        "How Zomato Built Its Business"
+      ]
+    },
+    {
+      "slug": "technology-ai-explained",
+      "name": "Technology & AI Explained",
+      "category": "Technology & Science",
+      "description": "Artificial intelligence, technology inventions, computer science, robotics, cybersecurity education, and future technology.",
+      "accent_color": "#38BDF8",
+      "primary_font": "Space Grotesk",
+      "caption_style": "bold_modern",
+      "editing_style": "fast_paced_explainer",
+      "transition_style": "slide",
+      "pacing": "energetic",
+      "music_preference": "minimal_electronic_pulse",
+      "script_style": "Clear, jargon-free explainer breaking complex systems into intuitive visual analogies and step-by-step mechanics.",
+      "seo_preferences": {
+        "category": "Science & Technology",
+        "default_hashtags": ["#TechExplained", "#AI", "#ComputerScience", "#Shorts"],
+        "tone": "Smart, accessible, visual"
+      },
+      "weekly_target": 3,
+      "example_topics": [
+        "How ChatGPT Actually Works",
+        "How GPS Knows Your Location",
+        "How Data Travels Across the Internet",
+        "How Robots Learn to Recognise Objects"
+      ]
+    },
+    {
+      "slug": "history-untold-stories",
+      "name": "History & Untold Stories",
+      "category": "History",
+      "description": "Historical events, ancient civilizations, personalities, forgotten inventions, ancient engineering, and lesser-known historical stories.",
+      "accent_color": "#D97706",
+      "primary_font": "Merriweather",
+      "caption_style": "cinematic_subtitles",
+      "editing_style": "historical",
+      "transition_style": "fade",
+      "pacing": "reflective",
+      "music_preference": "warm_orchestral_archival",
+      "script_style": "Evocative archival storytelling anchored in verified historical dates, geography, and human consequence.",
+      "seo_preferences": {
+        "category": "Education",
+        "default_hashtags": ["#History", "#UntoldStories", "#AncientEngineering", "#Shorts"],
+        "tone": "Narrative, respectful, intriguing"
+      },
+      "weekly_target": 3,
+      "example_topics": [
+        "The Story of Nalanda University",
+        "How Ancient Egyptians Built Their Monuments",
+        "The Forgotten Engineering Behind Ancient Indian Stepwells"
+      ]
+    },
+    {
+      "slug": "science-human-psychology",
+      "name": "Science & Human Psychology",
+      "category": "Science & Psychology",
+      "description": "Space, human biology, psychology, scientific discoveries, everyday mysteries, nature, and famous experiments.",
+      "accent_color": "#10B981",
+      "primary_font": "Plus Jakarta Sans",
+      "caption_style": "highlighted_keywords",
+      "editing_style": "minimal_educational",
+      "transition_style": "zoom",
+      "pacing": "balanced",
+      "music_preference": "ambient_curiosity",
+      "script_style": "Open with a relatable everyday mystery, explain the underlying mechanism using established science, end with a memorable insight.",
+      "seo_preferences": {
+        "category": "Science & Technology",
+        "default_hashtags": ["#Science", "#Psychology", "#BrainFacts", "#Shorts"],
+        "tone": "Wonder-driven, evidence-based, concise"
+      },
+      "weekly_target": 3,
+      "example_topics": [
+        "Why Do We Dream?",
+        "Why Does Time Feel Faster As We Get Older?",
+        "What Happens Inside Your Brain When You Sleep?",
+        "What Would Happen If Earth Stopped Rotating?"
+      ]
+    },
+    {
+      "slug": "india-explained",
+      "name": "India Explained",
+      "category": "Geography & Infrastructure",
+      "description": "Indian infrastructure, geography, transportation, history, unique places, public systems, industries, and developments across India.",
+      "accent_color": "#F97316",
+      "primary_font": "DM Sans",
+      "caption_style": "clean_documentary",
+      "editing_style": "data_driven",
+      "transition_style": "cross_dissolve",
+      "pacing": "measured",
+      "music_preference": "subtle_modern_documentary",
+      "script_style": "Fact-based geographic and infrastructure storytelling using maps, scale comparisons, and verified public data.",
+      "seo_preferences": {
+        "category": "Education",
+        "default_hashtags": ["#IndiaExplained", "#Infrastructure", "#Geography", "#Shorts"],
+        "tone": "Informative, grounded, analytical"
+      },
+      "weekly_target": 3,
+      "example_topics": [
+        "How India's Railway Network Works",
+        "Why Mumbai Has Local Trains",
+        "How India's Largest Dams Work"
+      ]
+    }
+  ]
+}

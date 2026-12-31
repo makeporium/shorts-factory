@@ -1,0 +1,126 @@
+{
+  "editing_styles": [
+    {
+      "id": "cinematic_documentary",
+      "name": "Cinematic Documentary",
+      "description": "Cinematic footage, subtle Ken Burns zooms, clean subtitles, minimal graphics, smooth cross-dissolves.",
+      "avg_scene_seconds": 5.5,
+      "zoom_intensity": 0.06,
+      "preferred_transitions": ["cross_dissolve", "fade", "cut"],
+      "film_grain": false,
+      "graphics_density": "low"
+    },
+    {
+      "id": "fast_paced_explainer",
+      "name": "Fast-Paced Explainer",
+      "description": "Faster scene cuts, bold captions, highlighted keywords, animated numbers, dynamic transitions.",
+      "avg_scene_seconds": 3.5,
+      "zoom_intensity": 0.09,
+      "preferred_transitions": ["cut", "slide", "zoom"],
+      "film_grain": false,
+      "graphics_density": "high"
+    },
+    {
+      "id": "minimal_educational",
+      "name": "Minimal Educational",
+      "description": "Clean typography, simple diagrams, clear explanations, minimal visual distractions.",
+      "avg_scene_seconds": 5.0,
+      "zoom_intensity": 0.04,
+      "preferred_transitions": ["fade", "cross_dissolve"],
+      "film_grain": false,
+      "graphics_density": "medium"
+    },
+    {
+      "id": "data_driven",
+      "name": "Data-Driven",
+      "description": "Charts, animated statistics, maps, comparisons, grounded documentary footage.",
+      "avg_scene_seconds": 4.5,
+      "zoom_intensity": 0.05,
+      "preferred_transitions": ["cross_dissolve", "slide", "cut"],
+      "film_grain": false,
+      "graphics_density": "high"
+    },
+    {
+      "id": "historical",
+      "name": "Historical Archival",
+      "description": "Archival imagery, maps, old photographs, subtle film grain, documentary serif typography.",
+      "avg_scene_seconds": 6.0,
+      "zoom_intensity": 0.07,
+      "preferred_transitions": ["fade", "cross_dissolve"],
+      "film_grain": true,
+      "graphics_density": "medium"
+    }
+  ],
+  "caption_styles": [
+    {
+      "id": "clean_documentary",
+      "name": "Clean Documentary",
+      "font_family": "Inter",
+      "font_size": 52,
+      "primary_color": "#FFFFFF",
+      "highlight_color": "#F59E0B",
+      "outline_color": "#000000",
+      "outline_width": 3,
+      "background_box": false,
+      "position": "lower_third",
+      "animation": "fade_in",
+      "safe_margin_bottom": 240
+    },
+    {
+      "id": "bold_modern",
+      "name": "Bold Modern",
+      "font_family": "Space Grotesk",
+      "font_size": 60,
+      "primary_color": "#FFFFFF",
+      "highlight_color": "#38BDF8",
+      "outline_color": "#0A0A0C",
+      "outline_width": 5,
+      "background_box": false,
+      "position": "center_lower",
+      "animation": "pop",
+      "safe_margin_bottom": 320
+    },
+    {
+      "id": "minimal_subtitles",
+      "name": "Minimal Subtitles",
+      "font_family": "Inter",
+      "font_size": 44,
+      "primary_color": "#F4F4F5",
+      "highlight_color": "#E4E4E7",
+      "outline_color": "#000000",
+      "outline_width": 2,
+      "background_box": true,
+      "position": "bottom",
+      "animation": "none",
+      "safe_margin_bottom": 210
+    },
+    {
+      "id": "highlighted_keywords",
+      "name": "Highlighted Keywords",
+      "font_family": "Plus Jakarta Sans",
+      "font_size": 56,
+      "primary_color": "#FFFFFF",
+      "highlight_color": "#10B981",
+      "outline_color": "#050505",
+      "outline_width": 4,
+      "background_box": false,
+      "position": "center_lower",
+      "animation": "word_highlight",
+      "safe_margin_bottom": 300
+    },
+    {
+      "id": "cinematic_subtitles",
+      "name": "Cinematic Subtitles",
+      "font_family": "Merriweather",
+      "font_size": 46,
+      "primary_color": "#FEF3C7",
+      "highlight_color": "#F59E0B",
+      "outline_color": "#09090B",
+      "outline_width": 3,
+      "background_box": true,
+      "position": "lower_third",
+      "animation": "fade_in",
+      "safe_margin_bottom": 230
+    }
+  ]
+}
